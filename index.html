@@ -209,7 +209,7 @@ aceitamos Pix, dinheiro e débito!</pre>
   <div>
     <h2>Conte o que o seu negócio precisa</h2>
     <p>Descreva o problema com as suas palavras. Respondemos com uma proposta e um prazo.</p>
-    <p>E-mail: <a href="mailto:contato@bridgebit.com.br"><b>contato@bridgebit.com.br</b></a></p>
+    <p>E-mail: <a href="mailto:luciano@bridgebit.com.br"><b>luciano@bridgebit.com.br</b></a></p>
   </div>
   <form id="form">
     <div><label for="f-nome">Nome</label><input id="f-nome" required autocomplete="name"></div>
@@ -224,7 +224,7 @@ aceitamos Pix, dinheiro e débito!</pre>
 <footer class="band"><div class="in">
   <a class="logo" href="#topo"><i></i><span>Bridgebit<small>Sistemas e Servidores</small></span></a>
   <span>Ferramentas, programas, servidores e manutenção.</span>
-  <span><a href="mailto:contato@bridgebit.com.br" style="color:inherit">contato@bridgebit.com.br</a> · © 2026 Bridgebit</span>
+  <span><a href="mailto:luciano@bridgebit.com.br" style="color:inherit">luciano@bridgebit.com.br</a> · © 2026 Bridgebit</span>
 </div></footer>
 
 <script>
@@ -270,8 +270,8 @@ document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
   const corpo = `Nome: ${v('f-nome')}\nContato: ${v('f-contato')}\nServiço: ${v('f-tipo')}\n\n${v('f-msg')}`;
-  location.href = 'mailto:contato@bridgebit.com.br?subject=' + encodeURIComponent('Pedido de orçamento - ' + v('f-nome')) + '&body=' + encodeURIComponent(corpo);
-  document.getElementById('ok').textContent = 'Abrimos o seu aplicativo de e-mail com a mensagem pronta. É só enviar. Se não abriu, escreva para contato@bridgebit.com.br.';
+  location.href = 'mailto:luciano@bridgebit.com.br?subject=' + encodeURIComponent('Pedido de orçamento - ' + v('f-nome')) + '&body=' + encodeURIComponent(corpo);
+  document.getElementById('ok').textContent = 'Abrimos o seu aplicativo de e-mail com a mensagem pronta. É só enviar. Se não abriu, escreva para luciano@bridgebit.com.br.';
 });
 }
 </script>
