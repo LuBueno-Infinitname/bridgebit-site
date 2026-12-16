@@ -67,6 +67,19 @@ nav ul a:hover{color:var(--ink)}
 .card ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
 .card li{margin:2px 0}
 
+/* Preços */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.plan{border:2px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.plan.hl{border-color:var(--v)}
+.plan .from{font-size:14px;color:var(--mute)}
+.plan .price{font:800 44px/1 "Sofia Sans Condensed",sans-serif}
+.plan .price small{font:500 16px "Instrument Sans",sans-serif;color:var(--mute)}
+.plan table{width:100%;border-collapse:collapse;font-size:15px}
+.plan td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+.plan td+td{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+.plan .btn{margin-top:auto}
+.note{color:var(--mute);font-size:14px;margin-top:24px;max-width:60em}
+
 /* Portfólio */
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:40px;border-top:2px solid var(--ink)}
 .case+.case{border-top:1px solid var(--line)}
@@ -115,6 +128,7 @@ footer .logo{color:#fff;font-size:20px}
   <a class="logo" href="#topo"><i></i><span>Bridgebit<small>Sistemas e Servidores</small></span></a>
   <ul>
     <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#precos">Preços</a></li>
     <li><a href="#portfolio">Portfólio</a></li>
     <li><a href="#como">Como trabalhamos</a></li>
     <li><a href="#contato">Contato</a></li>
@@ -150,6 +164,50 @@ footer .logo{color:#fff;font-size:20px}
     <p>Do primeiro rascunho ao sistema rodando no servidor, e depois disso também.</p>
   </div>
   <div class="grid" id="svcs"></div>
+</div></section>
+
+<section class="band" id="precos"><div class="in">
+  <div class="head">
+    <h2>Preços</h2>
+    <p>Valores de partida para você ter uma ideia antes de conversar. O orçamento final, com prazo e preço fechado, sai depois de entendermos o seu caso.</p>
+  </div>
+  <div class="plans">
+    <article class="plan">
+      <h3>Site profissional</h3>
+      <p>Para o seu negócio ser encontrado no Google e passar confiança. Inclui domínio, HTTPS e botão de WhatsApp configurados.</p>
+      <div><div class="from">a partir de</div><div class="price">R$ 800</div></div>
+      <table>
+        <tr><td>Página única (landing page)</td><td>R$ 800 a 1.500</td></tr>
+        <tr><td>Site institucional, até 5 páginas</td><td>R$ 1.500 a 4.000</td></tr>
+        <tr><td>Loja virtual em plataforma pronta</td><td>R$ 2.500 a 6.000</td></tr>
+      </table>
+      <a class="btn o" href="#contato" data-svc="Site profissional">Pedir orçamento</a>
+    </article>
+    <article class="plan hl">
+      <h3>Automação e atendimento com IA</h3>
+      <p>Tarefas repetitivas resolvidas por um programa: chatbot no WhatsApp, planilhas que se preenchem sozinhas, integração entre sistemas.</p>
+      <div><div class="from">a partir de</div><div class="price">R$ 500</div></div>
+      <table>
+        <tr><td>Automação ou integração simples</td><td>R$ 500 a 2.500</td></tr>
+        <tr><td>Chatbot de atendimento para WhatsApp</td><td>a partir de R$ 1.500</td></tr>
+        <tr><td>Sistema web sob medida</td><td>a partir de R$ 5.000</td></tr>
+      </table>
+      <a class="btn" href="#contato" data-svc="Automação com IA">Pedir orçamento</a>
+    </article>
+    <article class="plan">
+      <h3>Manutenção e servidores</h3>
+      <p>Depois de entregue, seguimos cuidando: hospedagem, backups, atualizações e correções, com um valor fixo por mês.</p>
+      <div><div class="from">a partir de</div><div class="price">R$ 49<small>/mês</small></div></div>
+      <table>
+        <tr><td>Hospedagem gerenciada de site</td><td>R$ 49 a 99/mês</td></tr>
+        <tr><td>Plano Básico: atualizações, backups e monitoramento</td><td>R$ 149/mês</td></tr>
+        <tr><td>Plano Profissional: o Básico mais até 4 h de ajustes</td><td>R$ 399/mês</td></tr>
+        <tr><td>Suporte avulso</td><td>R$ 100/hora</td></tr>
+      </table>
+      <a class="btn o" href="#contato" data-svc="Manutenção">Pedir orçamento</a>
+    </article>
+  </div>
+  <p class="note">Pagamento por Pix ou transferência. Projetos com 50% na aprovação e 50% na entrega. Planos mensais sem fidelidade.</p>
 </div></section>
 
 <section class="band" id="portfolio"><div class="in">
@@ -210,11 +268,13 @@ aceitamos Pix, dinheiro e débito!</pre>
     <h2>Conte o que o seu negócio precisa</h2>
     <p>Descreva o problema com as suas palavras. Respondemos com uma proposta e um prazo.</p>
     <p>E-mail: <a href="mailto:luciano@bridgebit.com.br"><b>luciano@bridgebit.com.br</b></a></p>
+    <p class="wa" hidden>WhatsApp: <a class="wa-link" href="#"><b class="wa-num"></b></a></p>
+    <p class="wa" hidden><a class="btn wa-link" href="#">Chamar no WhatsApp</a></p>
   </div>
   <form id="form">
     <div><label for="f-nome">Nome</label><input id="f-nome" required autocomplete="name"></div>
     <div><label for="f-contato">E-mail ou WhatsApp</label><input id="f-contato" required></div>
-    <div><label for="f-tipo">Serviço</label><select id="f-tipo"><option>Ferramenta ou programa</option><option>Automação com IA</option><option>Servidor e hospedagem</option><option>Manutenção</option><option>Ainda não sei</option></select></div>
+    <div><label for="f-tipo">Serviço</label><select id="f-tipo"><option>Ferramenta ou programa</option><option>Automação com IA</option><option>Site profissional</option><option>Servidor e hospedagem</option><option>Manutenção</option><option>Ainda não sei</option></select></div>
     <div><label for="f-msg">Mensagem</label><textarea id="f-msg"></textarea></div>
     <button class="btn" type="submit">Enviar pedido</button>
     <div id="ok" aria-live="polite"></div>
@@ -265,6 +325,21 @@ const conv = () => {
 };
 [de,para,val].forEach(e => e.addEventListener('input', conv));
 conv();
+
+// WhatsApp: preencha com DDI + DDD + número, só dígitos (ex.: 5511999998888). Vazio = escondido.
+const WHATSAPP = '';
+const WHATSAPP_TXT = '(11) 99999-8888';
+if (WHATSAPP) {
+  const link = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá! Vim pelo site da Bridgebit e quero um orçamento.');
+  document.querySelectorAll('.wa').forEach(e => e.hidden = false);
+  document.querySelectorAll('.wa-link').forEach(a => { a.href = link; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('.wa-num').forEach(b => b.textContent = WHATSAPP_TXT);
+}
+
+// Botões de orçamento dos preços já escolhem o serviço no formulário
+document.querySelectorAll('[data-svc]').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('f-tipo').value = a.dataset.svc;
+}));
 
 document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
