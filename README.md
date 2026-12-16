@@ -19,5 +19,5 @@ Site estático (um único `index.html`) publicado no GitHub Pages no domínio br
 Depois que o DNS propagar, marque "Enforce HTTPS" em Settings > Pages do repositório.
 
 ## Pendências
-- E-mail e WhatsApp de contato
+- Número de WhatsApp: preencher `WHATSAPP` e `WHATSAPP_TXT` no script do index.html (o botão fica escondido enquanto estiver vazio)
 - Ligar o formulário de contato a um serviço de envio
