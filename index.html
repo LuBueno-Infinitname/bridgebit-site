@@ -30,7 +30,7 @@
 
 <nav><div class="in">
   <a class="logo" href="#topo"><i></i><span>Bridgebit<small>Sistemas e Servidores</small></span></a>
-  <ul>
+  <ul id="menu">
     <li><a href="#servicos">Serviços</a></li>
     <li><a href="#precos">Preços</a></li>
     <li><a href="#portfolio">Portfólio</a></li>
@@ -38,7 +38,8 @@
     <li><a href="#duvidas">Dúvidas</a></li>
     <li><a href="#contato">Contato</a></li>
   </ul>
-  <a class="btn nav-cta" href="#contato">Pedir orçamento</a>
+  <a class="btn nav-cta" href="#contato">Orçamento</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </div></nav>
 
 <header class="band hero" id="topo"><div class="in">
@@ -207,6 +208,7 @@ aceitamos Pix, dinheiro e débito!</pre>
     <p class="priv">Usamos os seus dados só para responder a este pedido. Veja a <a href="/politica-de-privacidade.html">política de privacidade</a>.</p>
     <button class="btn" type="submit">Enviar pedido</button>
     <div id="ok" aria-live="polite"></div>
+    <button class="btn o copy" type="button" hidden>Copiar mensagem</button>
   </form>
 </div></section>
 
@@ -275,8 +277,22 @@ document.getElementById('form').addEventListener('submit', e => {
   const v = id => document.getElementById(id).value.trim();
   const corpo = `Nome: ${v('f-nome')}\nContato: ${v('f-contato')}\nServiço: ${v('f-tipo')}\n\n${v('f-msg')}`;
   location.href = 'mailto:luciano@bridgebit.com.br?subject=' + encodeURIComponent('Pedido de orçamento - ' + v('f-nome')) + '&body=' + encodeURIComponent(corpo);
-  document.getElementById('ok').textContent = 'Abrimos o seu aplicativo de e-mail com a mensagem pronta. É só enviar. Se não abriu, escreva para luciano@bridgebit.com.br.';
+  document.getElementById('ok').textContent = 'Abrimos o seu aplicativo de e-mail com a mensagem pronta. É só enviar. Se nada abriu, copie a mensagem e mande para luciano@bridgebit.com.br.';
+  const cp = document.querySelector('.copy');
+  cp.hidden = false;
+  cp.onclick = () => navigator.clipboard.writeText(corpo).then(() => { cp.textContent = 'Mensagem copiada'; }, () => { cp.textContent = 'Não deu para copiar'; });
 });
+
+// Menu no celular
+const mb = document.querySelector('.menu-btn'), nav = document.querySelector('nav');
+mb.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  mb.setAttribute('aria-expanded', open);
+  mb.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+});
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.setAttribute('aria-label', 'Abrir menu');
+}));
 }
 </script>
 </body>
