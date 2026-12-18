@@ -4,139 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bridgebit · Sistemas e Servidores</title>
-<meta name="description" content="Bridgebit: ferramentas, programas, automações com IA, servidores e manutenção para pequenos negócios.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4eeea);--mute:light-dark(#5a5551,#b3aaa4);--line:light-dark(#e4e0dc,#3a2f29);--v:#ff4a1c;--v2:light-dark(#d93a10,#ff6a42);--panel:light-dark(#f4f2f0,#1d1613);--chat:light-dark(#efe7df,#0f0b09)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6.4vw,76px)}
-h2{font-size:clamp(32px,4.4vw,52px)}
-h3{font-size:26px;font-weight:700}
-p{margin:0}
-a{color:inherit}
-.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-.draft{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:8px 16px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
-nav .in{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:800 24px "Sofia Sans Condensed",sans-serif;text-decoration:none}
-.logo small{display:block;font:500 13px "Instrument Sans",sans-serif;color:var(--mute);margin-top:2px}footer .logo small{color:#b3aaa4}.logo span{line-height:1}
-.logo i{width:28px;height:28px;background:var(--v);border-radius:6px 6px 6px 0;display:block}
-nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
-nav ul a{text-decoration:none;color:var(--mute);font-weight:500;padding:10px 0;display:inline-block}
-nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--v);color:#120d0b;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
-.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-:focus-visible{outline:3px solid var(--v);outline-offset:3px}
-@media(max-width:640px){nav ul{display:none}}
-
-/* Hero */
-.hero{position:relative;overflow:hidden;padding-bottom:0}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:end}
-.hero .txt{padding-bottom:clamp(40px,6vw,96px)}
-.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:20px 0 28px;max-width:34em}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.stage{position:relative;align-self:stretch;min-height:520px;display:flex;justify-content:center;align-items:flex-end}
-.slab{position:absolute;inset:40px -40vw 0 12%;background:var(--v);border-radius:28px 0 0 0}
-.phone{position:relative;width:min(330px,82%);background:#16110e;border-radius:38px 38px 0 0;padding:12px 12px 0;box-shadow:-24px 24px 0 rgba(0,0,0,.18)}
-.phone::before{content:"";position:absolute;top:20px;left:50%;width:84px;height:20px;margin-left:-42px;background:#000;border-radius:12px;z-index:2}
-.scr{background:var(--chat);border-radius:28px 28px 0 0;overflow:hidden;color:#111}
-.bar{background:#1f2c33;color:#fff;padding:44px 16px 12px;display:flex;gap:10px;align-items:center}
-.bar b{display:block;font-size:15px}.bar small{font-size:13px;opacity:.75}
-.av{width:36px;height:36px;border-radius:50%;background:var(--v);flex:none;display:grid;place-items:center;font-weight:700;color:#120d0b}
-.msgs{padding:14px 12px 22px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4;background:light-dark(#e9e1d8,#1a1512)}
-.m{max-width:85%;padding:8px 11px;border-radius:10px;background:#fff;color:#111;box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.m.me{align-self:flex-end;background:#d7f8c4}
-.m.bot{align-self:flex-start}
-.tag{font-size:13px;color:var(--mute);margin-top:14px}
-@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.stage{min-height:460px}.slab{inset:40px -10vw 0 -10vw;border-radius:28px 28px 0 0}}
-
-/* Serviços */
-.svc{background:var(--panel)}
-.head{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:40px}
-.head p{max-width:32em;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--line)}
-.card{background:var(--bg);padding:28px;display:flex;flex-direction:column;gap:12px}
-.card svg{width:56px;height:56px}
-.card ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
-.card li{margin:2px 0}
-
-/* Preços */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
-.plan{border:2px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.plan.hl{border-color:var(--v)}
-.plan .from{font-size:14px;color:var(--mute)}
-.plan .price{font:800 44px/1 "Sofia Sans Condensed",sans-serif}
-.plan .price small{font:500 16px "Instrument Sans",sans-serif;color:var(--mute)}
-.plan table{width:100%;border-collapse:collapse;font-size:15px}
-.plan td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
-.plan td+td{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
-.plan .btn{margin-top:auto}
-.note{color:var(--mute);font-size:14px;margin-top:24px;max-width:60em}
-
-/* Portfólio */
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:40px;border-top:2px solid var(--ink)}
-.case+.case{border-top:1px solid var(--line)}
-.case .k{font-size:14px;color:var(--v2);font-weight:600;margin-bottom:10px}
-.case p{color:var(--mute);margin:14px 0}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.chips span{padding:6px 12px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:500}
-.ok{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.ok li{padding-left:28px;position:relative}
-.ok li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;background:var(--v);border-radius:3px 3px 3px 0}
-.vis{background:var(--panel);border-radius:20px;padding:clamp(20px,3vw,36px)}
-pre{margin:0;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
-.conv{display:grid;gap:14px}
-.conv label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
-.conv .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-input,select,textarea{width:100%;min-height:48px;font:16px "Instrument Sans",system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid light-dark(#cfc9c4,#4a3f39);background:var(--bg);color:var(--ink)}
-textarea{min-height:120px;resize:vertical}
-.res{font:800 clamp(32px,4vw,44px)/1 "Sofia Sans Condensed",sans-serif}
-.res small{display:block;font:400 13px "Instrument Sans",sans-serif;color:var(--mute);margin-top:8px}
-@media(max-width:820px){.case{grid-template-columns:minmax(0,1fr)}}
-
-/* Processo */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
-.step{border-top:6px solid var(--v);padding-top:16px}
-.step b{font:800 22px "Sofia Sans Condensed",sans-serif;display:block;margin-bottom:6px}
-.step p{color:var(--mute)}
-
-/* Contato */
-.cta{background:var(--v);color:#120d0b}
-.cta .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-.cta p{margin-top:16px;max-width:30em}
-.cta form{background:#fff;color:#111;border-radius:20px;padding:24px;display:grid;gap:14px}
-.cta form label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
-.cta form input,.cta form select,.cta form textarea{background:#fff;color:#111;border-color:#cfc9c4}
-.cta .btn{background:#120d0b;color:#fff}
-#ok{font-weight:600;min-height:1.5em}
-@media(max-width:820px){.cta .in{grid-template-columns:minmax(0,1fr)}}
-footer{background:#120d0b;color:#d8cfc9;font-size:14px}
-footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer .logo{color:#fff;font-size:20px}
-</style>
+<meta name="description" content="Bridgebit: sites, sistemas, chatbots com IA para WhatsApp, servidores e manutenção para pequenos negócios. Atendimento em todo o Brasil, com proposta e preço fechado.">
+<link rel="canonical" href="https://bridgebit.com.br/">
+<meta name="theme-color" content="#ff4a1c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Bridgebit">
+<meta property="og:url" content="https://bridgebit.com.br/">
+<meta property="og:title" content="Bridgebit · Sistemas e Servidores">
+<meta property="og:description" content="Sites, sistemas, chatbots com IA para WhatsApp, servidores e manutenção para pequenos negócios.">
+<meta property="og:image" content="https://bridgebit.com.br/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bridgebit","alternateName":"Bridgebit Sistemas e Servidores","url":"https://bridgebit.com.br/","logo":"https://bridgebit.com.br/apple-touch-icon.png","image":"https://bridgebit.com.br/og.png","email":"luciano@bridgebit.com.br","telephone":"+55-19-98971-8062","description":"Sites, sistemas sob medida, chatbots com IA para WhatsApp, servidores e manutenção para pequenos negócios.","areaServed":{"@type":"Country","name":"Brasil"},"priceRange":"R$ 29 - R$ 3.000","knowsLanguage":"pt-BR"}
+</script>
+<link rel="preload" href="/fonts/sofia-sans-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/estilo.css">
 </head>
 <body>
 
 <nav><div class="in">
   <a class="logo" href="#topo"><i></i><span>Bridgebit<small>Sistemas e Servidores</small></span></a>
-  <ul>
+  <ul id="menu">
     <li><a href="#servicos">Serviços</a></li>
     <li><a href="#precos">Preços</a></li>
     <li><a href="#portfolio">Portfólio</a></li>
     <li><a href="#como">Como trabalhamos</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
     <li><a href="#contato">Contato</a></li>
   </ul>
+  <a class="btn nav-cta" href="#contato">Orçamento</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </div></nav>
 
 <header class="band hero" id="topo"><div class="in">
   <div class="txt">
+    <a class="promo" href="#precos"><b>Novo</b>Preços de lançamento<span class="pl"> para os primeiros clientes</span> →</a>
     <h1>Software sob medida para o seu negócio funcionar sozinho</h1>
     <p class="lead">Criamos ferramentas, programas e automações com inteligência artificial, cuidamos de servidores e fazemos a manutenção de tudo depois que entra no ar. Para pequenos negócios que querem atender melhor e perder menos tempo.</p>
     <div class="row">
@@ -169,45 +77,45 @@ footer .logo{color:#fff;font-size:20px}
 <section class="band" id="precos"><div class="in">
   <div class="head">
     <h2>Preços</h2>
-    <p>Valores de partida para você ter uma ideia antes de conversar. O orçamento final, com prazo e preço fechado, sai depois de entendermos o seu caso.</p>
+    <p>Preços de lançamento para os primeiros clientes, bem abaixo do mercado. O orçamento final, com prazo e preço fechado, sai depois de entendermos o seu caso.</p>
   </div>
   <div class="plans">
     <article class="plan">
       <h3>Site profissional</h3>
       <p>Para o seu negócio ser encontrado no Google e passar confiança. Inclui domínio, HTTPS e botão de WhatsApp configurados.</p>
-      <div><div class="from">a partir de</div><div class="price">R$ 800</div></div>
+      <div><div class="from">a partir de</div><div class="price">R$ 400</div></div>
       <table>
-        <tr><td>Página única (landing page)</td><td>R$ 800 a 1.500</td></tr>
-        <tr><td>Site institucional, até 5 páginas</td><td>R$ 1.500 a 4.000</td></tr>
-        <tr><td>Loja virtual em plataforma pronta</td><td>R$ 2.500 a 6.000</td></tr>
+        <tr><td>Página única (landing page)</td><td>R$ 400 a 700</td></tr>
+        <tr><td>Site institucional, até 5 páginas</td><td>R$ 800 a 1.800</td></tr>
+        <tr><td>Loja virtual em plataforma pronta</td><td>R$ 1.300 a 3.000</td></tr>
       </table>
       <a class="btn o" href="#contato" data-svc="Site profissional">Pedir orçamento</a>
     </article>
     <article class="plan hl">
       <h3>Automação e atendimento com IA</h3>
       <p>Tarefas repetitivas resolvidas por um programa: chatbot no WhatsApp, planilhas que se preenchem sozinhas, integração entre sistemas.</p>
-      <div><div class="from">a partir de</div><div class="price">R$ 500</div></div>
+      <div><div class="from">a partir de</div><div class="price">R$ 250</div></div>
       <table>
-        <tr><td>Automação ou integração simples</td><td>R$ 500 a 2.500</td></tr>
-        <tr><td>Chatbot de atendimento para WhatsApp</td><td>a partir de R$ 1.500</td></tr>
-        <tr><td>Sistema web sob medida</td><td>a partir de R$ 5.000</td></tr>
+        <tr><td>Automação ou integração simples</td><td>R$ 250 a 1.200</td></tr>
+        <tr><td>Chatbot de atendimento para WhatsApp</td><td>a partir de R$ 700</td></tr>
+        <tr><td>Sistema web sob medida</td><td>a partir de R$ 2.500</td></tr>
       </table>
       <a class="btn" href="#contato" data-svc="Automação com IA">Pedir orçamento</a>
     </article>
     <article class="plan">
       <h3>Manutenção e servidores</h3>
       <p>Depois de entregue, seguimos cuidando: hospedagem, backups, atualizações e correções, com um valor fixo por mês.</p>
-      <div><div class="from">a partir de</div><div class="price">R$ 49<small>/mês</small></div></div>
+      <div><div class="from">a partir de</div><div class="price">R$ 29<small>/mês</small></div></div>
       <table>
-        <tr><td>Hospedagem gerenciada de site</td><td>R$ 49 a 99/mês</td></tr>
-        <tr><td>Plano Básico: atualizações, backups e monitoramento</td><td>R$ 149/mês</td></tr>
-        <tr><td>Plano Profissional: o Básico mais até 4 h de ajustes</td><td>R$ 399/mês</td></tr>
-        <tr><td>Suporte avulso</td><td>R$ 100/hora</td></tr>
+        <tr><td>Hospedagem gerenciada de site</td><td>R$ 29 a 59/mês</td></tr>
+        <tr><td>Plano Básico: atualizações, backups e monitoramento</td><td>R$ 79/mês</td></tr>
+        <tr><td>Plano Profissional: o Básico mais até 4 h de ajustes</td><td>R$ 199/mês</td></tr>
+        <tr><td>Suporte avulso</td><td>R$ 50/hora</td></tr>
       </table>
       <a class="btn o" href="#contato" data-svc="Manutenção">Pedir orçamento</a>
     </article>
   </div>
-  <p class="note">Pagamento por Pix ou transferência. Projetos com 50% na aprovação e 50% na entrega. Planos mensais sem fidelidade.</p>
+  <p class="note">Pagamento por Pix ou transferência. Projetos com 50% na aprovação e 50% na entrega. Planos mensais sem fidelidade. Os preços de lançamento valem para os primeiros projetos e podem mudar.</p>
 </div></section>
 
 <section class="band" id="portfolio"><div class="in">
@@ -245,7 +153,7 @@ aceitamos Pix, dinheiro e débito!</pre>
       <h3>Conversor de moedas</h3>
       <p>Converte valores entre real, dólar, euro e outras moedas de forma rápida. Experimente ao lado.</p>
       <div class="chips"><span>Python</span></div>
-      <p class="tag">Este projeto ainda não está no repositório do portfólio. A demonstração ao lado usa cotações fixas de exemplo.</p>
+      <p class="tag">A demonstração ao lado usa cotações fixas de exemplo.</p>
     </div>
     <div class="vis conv">
       <div><label for="cv-val">Valor</label><input id="cv-val" type="number" inputmode="decimal" value="100" min="0" step="0.01"></div>
@@ -263,28 +171,52 @@ aceitamos Pix, dinheiro e débito!</pre>
   <div class="steps" id="steps"></div>
 </div></section>
 
+<section class="band" id="garantias"><div class="in">
+  <div class="head"><h2>O que você pode esperar</h2><p>Compromissos que valem para todo projeto, pequeno ou grande.</p></div>
+  <div class="trust">
+    <div><b>Preço e prazo por escrito</b><p>Antes de começar, você recebe uma proposta com o que será feito, quanto custa e quando fica pronto. Sem surpresa no fim.</p></div>
+    <div><b>Você vê o andamento</b><p>Mostramos versões de teste durante o desenvolvimento, para você ajustar antes da entrega e não depois.</p></div>
+    <div><b>O projeto é seu</b><p>Depois de pago, o código, o domínio e os acessos ficam no seu nome. Você não fica preso a nós.</p></div>
+    <div><b>90 dias de garantia</b><p>Se aparecer um erro no que entregamos, corrigimos sem custo nos 90 dias seguintes à entrega.</p></div>
+  </div>
+</div></section>
+
+<section class="band svc" id="duvidas"><div class="in">
+  <div class="head"><h2>Perguntas frequentes</h2><p>Se a sua dúvida não estiver aqui, é só perguntar.</p></div>
+  <div class="faq">
+    <details><summary>Quanto tempo leva para ficar pronto?</summary><p>Uma página única fica pronta em cerca de 1 a 2 semanas. Um site institucional ou um chatbot leva de 2 a 4 semanas. Sistemas sob medida dependem do tamanho, e o prazo exato vem escrito na proposta.</p></details>
+    <details><summary>Como funciona o pagamento?</summary><p>Por Pix ou transferência. Nos projetos, 50% na aprovação da proposta e 50% na entrega. Os planos de manutenção são mensais e sem fidelidade: você cancela quando quiser.</p></details>
+    <details><summary>Vocês atendem fora da minha cidade?</summary><p>Sim. Atendemos todo o Brasil à distância, por WhatsApp, e-mail e videochamada.</p></details>
+    <details><summary>Eu não entendo nada de tecnologia. Tem problema?</summary><p>Nenhum. Você explica como o seu negócio funciona com as suas palavras, e a gente traduz isso em sistema. Na entrega, mostramos como usar e deixamos um guia simples.</p></details>
+    <details><summary>Preciso pagar hospedagem ou outras mensalidades?</summary><p>Depende do projeto, e isso vem explicado na proposta. Muitos sites simples podem ficar no ar com custo mensal baixo ou zero, pagando só o domínio (cerca de R$ 40 por ano no registro.br). Chatbots com IA têm um custo de uso da inteligência artificial, que estimamos antes de você fechar.</p></details>
+    <details><summary>O chatbot vai responder errado para os meus clientes?</summary><p>O atendente virtual responde só com as informações do seu negócio que você aprovar. Quando não sabe a resposta, ele avisa e chama uma pessoa, em vez de inventar.</p></details>
+    <details><summary>E se eu precisar mudar algo depois da entrega?</summary><p>Erros no que entregamos são corrigidos sem custo por 90 dias. Mudanças novas podem ser feitas pelo plano de manutenção ou como suporte avulso, a R$ 50 por hora.</p></details>
+  </div>
+</div></section>
+
 <section class="band cta" id="contato"><div class="in">
   <div>
     <h2>Conte o que o seu negócio precisa</h2>
     <p>Descreva o problema com as suas palavras. Respondemos com uma proposta e um prazo.</p>
     <p>E-mail: <a href="mailto:luciano@bridgebit.com.br"><b>luciano@bridgebit.com.br</b></a></p>
-    <p class="wa" hidden>WhatsApp: <a class="wa-link" href="#"><b class="wa-num"></b></a></p>
-    <p class="wa" hidden><a class="btn wa-link" href="#">Chamar no WhatsApp</a></p>
+    <p class="wa" hidden><b>Suporte para clientes (WhatsApp):</b> <a class="wa-link" href="#"><b class="wa-num"></b></a>, de segunda a sexta, das 9h às 18h.</p>
   </div>
   <form id="form">
     <div><label for="f-nome">Nome</label><input id="f-nome" required autocomplete="name"></div>
     <div><label for="f-contato">E-mail ou WhatsApp</label><input id="f-contato" required></div>
     <div><label for="f-tipo">Serviço</label><select id="f-tipo"><option>Ferramenta ou programa</option><option>Automação com IA</option><option>Site profissional</option><option>Servidor e hospedagem</option><option>Manutenção</option><option>Ainda não sei</option></select></div>
     <div><label for="f-msg">Mensagem</label><textarea id="f-msg"></textarea></div>
+    <p class="priv">Usamos os seus dados só para responder a este pedido. Veja a <a href="/politica-de-privacidade.html">política de privacidade</a>.</p>
     <button class="btn" type="submit">Enviar pedido</button>
     <div id="ok" aria-live="polite"></div>
+    <button class="btn o copy" type="button" hidden>Copiar mensagem</button>
   </form>
 </div></section>
 
 <footer class="band"><div class="in">
   <a class="logo" href="#topo"><i></i><span>Bridgebit<small>Sistemas e Servidores</small></span></a>
   <span>Ferramentas, programas, servidores e manutenção.</span>
-  <span><a href="mailto:luciano@bridgebit.com.br" style="color:inherit">luciano@bridgebit.com.br</a> · © 2026 Bridgebit</span>
+  <span><a href="mailto:luciano@bridgebit.com.br">luciano@bridgebit.com.br</a> · <a href="/politica-de-privacidade.html">Política de privacidade</a> · © 2026 Bridgebit</span>
 </div></footer>
 
 <script>
@@ -327,10 +259,10 @@ const conv = () => {
 conv();
 
 // WhatsApp: preencha com DDI + DDD + número, só dígitos (ex.: 5511999998888). Vazio = escondido.
-const WHATSAPP = '';
-const WHATSAPP_TXT = '(11) 99999-8888';
+const WHATSAPP = '5519989718062';
+const WHATSAPP_TXT = '(19) 98971-8062';
 if (WHATSAPP) {
-  const link = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá! Vim pelo site da Bridgebit e quero um orçamento.');
+  const link = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá! Sou cliente da Bridgebit e preciso de suporte.');
   document.querySelectorAll('.wa').forEach(e => e.hidden = false);
   document.querySelectorAll('.wa-link').forEach(a => { a.href = link; a.target = '_blank'; a.rel = 'noopener'; });
   document.querySelectorAll('.wa-num').forEach(b => b.textContent = WHATSAPP_TXT);
@@ -346,8 +278,22 @@ document.getElementById('form').addEventListener('submit', e => {
   const v = id => document.getElementById(id).value.trim();
   const corpo = `Nome: ${v('f-nome')}\nContato: ${v('f-contato')}\nServiço: ${v('f-tipo')}\n\n${v('f-msg')}`;
   location.href = 'mailto:luciano@bridgebit.com.br?subject=' + encodeURIComponent('Pedido de orçamento - ' + v('f-nome')) + '&body=' + encodeURIComponent(corpo);
-  document.getElementById('ok').textContent = 'Abrimos o seu aplicativo de e-mail com a mensagem pronta. É só enviar. Se não abriu, escreva para luciano@bridgebit.com.br.';
+  document.getElementById('ok').textContent = 'Abrimos o seu aplicativo de e-mail com a mensagem pronta. É só enviar. Se nada abriu, copie a mensagem e mande para luciano@bridgebit.com.br.';
+  const cp = document.querySelector('.copy');
+  cp.hidden = false;
+  cp.onclick = () => navigator.clipboard.writeText(corpo).then(() => { cp.textContent = 'Mensagem copiada'; }, () => { cp.textContent = 'Não deu para copiar'; });
 });
+
+// Menu no celular
+const mb = document.querySelector('.menu-btn'), nav = document.querySelector('nav');
+mb.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  mb.setAttribute('aria-expanded', open);
+  mb.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+});
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.setAttribute('aria-label', 'Abrir menu');
+}));
 }
 </script>
 </body>
