@@ -188,3 +188,6 @@ nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .demo-tag{position:absolute;top:60px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:3;background:#120d0b;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
 .pf{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--panel);color:var(--ink);font-size:12px;font-weight:600;vertical-align:middle}
 @media(max-width:820px){.stage{padding-top:56px}.demo-tag{top:8px}.slab{top:76px}}
+
+/* Aviso de portfólio no topo */
+.draft{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:8px 16px}
